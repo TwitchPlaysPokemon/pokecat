@@ -68,7 +68,9 @@ class PokecatTester(unittest.TestCase):
         doc["shiny"] = True
         if "ingamename" in doc: del doc["ingamename"]
         result = pokecat.populate_pokeset(doc)
-        self.assertEqual(result["ingamename"], "TYPHLOSI-S")
+        # the appending of "-S" for shinies was deliberately removed in 7d135b3687a6a4ba60d6162d762da7d7e4584eae
+        #self.assertEqual(result["ingamename"], "TYPHLOSI-S")
+        self.assertEqual(result["ingamename"], "TYPHLOSION")
 
     def test_empty_setname(self):
         doc = load_test_doc("_template")
@@ -535,7 +537,10 @@ class PokecatTester(unittest.TestCase):
         doc["item"] = "Flame Plate"
         doc["shiny"] = True
         result = pokecat.populate_pokeset(doc)
-        self.assertEqual(result["displayname"], "Arceus Fire (Shiny)")
+        # the appending of "(Shiny)" was deliberately removed in dc89a3d58a3f9711816b4760deea75b9ee3d24ff,
+        # because the majority (if not all) setnames already contain the word "shiny".
+        #self.assertEqual(result["displayname"], "Arceus Fire (Shiny)")
+        self.assertEqual(result["displayname"], "Arceus Fire")
 
     def test_displayname_magic2(self):
         doc = load_test_doc("_template")
