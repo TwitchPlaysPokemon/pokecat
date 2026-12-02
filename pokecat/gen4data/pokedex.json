@@ -9893,23 +9893,7 @@
         "color": "Gray",
         "gender_ratios": null
     },
-    {
-        "id": 494,
-        "types": [
-            "Normal"
-        ],
-        "basestats": {
-            "hp": 10,
-            "atk": 10,
-            "def": 10,
-            "spA": 10,
-            "spD": 10,
-            "spe": 10
-        },
-        "name": null,
-        "color": "White",
-        "gender_ratios": null
-    }
+    null,
     {
         "id": 495,
         "types": [
