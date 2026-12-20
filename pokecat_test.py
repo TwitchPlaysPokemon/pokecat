@@ -105,7 +105,7 @@ class PokecatTester(unittest.TestCase):
         doc["species"] = 496  
         # Servine pokedex which is not in gen 4
         # 494 and 495 are also not in gen 4 but are used for "valid" egg mon slots
-        with self.assertRaisesRegex(ValueError, r"Invalid species number: 494"):
+        with self.assertRaisesRegex(ValueError, r"Invalid species number: 496"):
             pokecat.populate_pokeset(doc)
 
     def test_misspelled_species_name(self):
